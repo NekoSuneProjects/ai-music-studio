@@ -24,7 +24,7 @@ OPTIONAL = ['video-prompt.txt', 'pack.txt']
 # A pack keeps every track in pack.txt, so it has no single style or lyrics file.
 SONG_ONLY = ['style.txt', 'exclude.txt', 'settings.txt', 'lyrics.txt']
 # Most a lyrics box accepts, where the maker says so.
-LYRIC_LIMITS = {'suno': 5000, 'minimax': 3500}
+LYRIC_LIMITS = {'suno': 5000, 'minimax': 3500, 'constants': 5000}
 # These only make instrumentals, so a song for them has no lyrics.
 NO_SINGING = ('stable audio', 'aiva', 'soundraw')
 REQUIRED = ['title.txt', 'song.json'] + SONG_ONLY

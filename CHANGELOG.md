@@ -2,6 +2,9 @@
 
 Newest first. The update question shows these lines to users, so keep them short and plain.
 
+## 1.3.3
+- Added Constants (constants.io) as a music AI, with its boxes and lyric limit
+
 ## 1.3.2
 - New GitHub address: github.com/NekoSuneProjects/ai-music-studio
 

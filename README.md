@@ -79,6 +79,7 @@ Choose it in `menu.html`, or tell the AI: `Make this for Udio`. You can also pas
 | **Tad AI** | Up to 2 songs | Check the site | No |
 | **MusicAI** | 2 songs a month | No | No, unless you pay later |
 | **Canva** | Up to 10 tracks a day | Only inside a Canva design | No |
+| **Constants** | 12 credits a song | Check the site | Not stated |
 | **MusicGPT** | 10+ songs a month | Check the site | No |
 | **ACE-Step** | Unlimited, on your own PC | Yes | Yes, but check the song is original |
 

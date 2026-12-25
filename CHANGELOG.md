@@ -2,6 +2,9 @@
 
 Newest first. The update question shows these lines to users, so keep them short and plain.
 
+## 1.3.2
+- New GitHub address: github.com/NekoSuneProjects/ai-music-studio
+
 ## 1.3.1
 - New name: AI Music Studio, because it works with any music AI and not only Suno
 

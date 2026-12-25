@@ -22,8 +22,8 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = 'https://github.com/NekoSuneProjects/suno-music-studio'
-RAW = 'https://raw.githubusercontent.com/NekoSuneProjects/suno-music-studio/main/'
+REPO = 'https://github.com/NekoSuneProjects/ai-music-studio'
+RAW = 'https://raw.githubusercontent.com/NekoSuneProjects/ai-music-studio/main/'
 ZIP = REPO + '/archive/refs/heads/main.zip'
 CHOICE = ROOT / 'my' / 'update.json'
 PRIVATE = {'my', 'songs', '.git'}

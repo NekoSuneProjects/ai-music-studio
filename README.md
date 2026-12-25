@@ -148,7 +148,7 @@ Check the spelling on every image before you upload it, because image AIs often 
 
 ## Install as a skill (optional)
 
-To use this from any folder, copy it to `~/.agents/skills/ai-music-studio/` for Codex or `~/.claude/skills/ai-music-studio/` for Claude Code, keeping `SKILL.md` at the top of that folder. Then ask: "Use the suno-music-studio skill to write a song".
+To use this from any folder, copy it to `~/.agents/skills/ai-music-studio/` for Codex or `~/.claude/skills/ai-music-studio/` for Claude Code, keeping `SKILL.md` at the top of that folder. Then ask: "Use the ai-music-studio skill to write a song".
 
 ## Search your old chats
 

@@ -1,0 +1,121 @@
+# Suno Music Studio
+
+Write songs with any AI (Claude, Codex, ChatGPT, Gemini, Grok and others) for Suno or any other music AI. Each song gets its own folder with separate files for the lyrics, style tags, YouTube text, thumbnail and album cover prompts.
+
+## Pick your AI
+
+| AI | What to do |
+|---|---|
+| **Codex, Claude Code, Gemini CLI, Cursor and other agents** | Open this folder and ask for a song. The agent reads `AGENTS.md` (Claude through `CLAUDE.md`, Gemini through `GEMINI.md`), follows `SKILL.md` and saves the song folder. If an agent doesn't pick that up, say "Read AGENTS.md first". |
+| **ChatGPT, Claude.ai, Gemini, Grok and other chats** | Paste all of `UNIVERSAL-PROMPT.md` as the first message, or into the instructions of a project or custom GPT. Fill in "My details" at the top. Then ask for a song. For the full genre playbooks, also upload `SKILL.md`. |
+
+Example: `Romantic Frenchcore about a first kiss in Paris, female vocal, 3 minutes`
+
+## Use the menu
+
+**Clickable menu:** open `menu.html` in your browser. Choose your AI, start from an idea, a feeling or your own lyrics, then pick the style, what to leave out and the cover art. Press the button, and paste into the chat that opens. ChatGPT and Claude don't let a web page fill the chat in reliably, so the paste is up to you.
+
+**Inside a chat:** once the AI has the prompt, type `menu`.
+
+**One-tap menu in ChatGPT:** make a custom GPT, or a project, with `UNIVERSAL-PROMPT.md` as its instructions. In a custom GPT, add `Menu` as a conversation starter and turn on web search and image generation. Then tick "This chat already has the song rules" in `menu.html` for a much shorter paste.
+
+If you edit `UNIVERSAL-PROMPT.md`, run `python scripts/build_menu.py` to update the menu.
+
+## Make it yours (optional)
+
+It works straight away. To have the AI remember you:
+
+1. Copy `templates/profile.md` to `my/profile.md` and fill in your artist name, custom voice and favourite sounds.
+2. Add your characters for artwork. Attach a picture and say "Add this as a character called My Character", or follow `references/characters-guide.md`.
+
+```
+my/                          private, never uploaded
+  profile.md
+  characters/my-character/   profile.md and reference.jpg
+  archive/                   old chats you want to search
+songs/                       private, never uploaded
+```
+
+These folders aren't in a fresh download. The AI and the save script create them when needed.
+
+## Pick your music AI
+
+The newest Suno model is the default (v6.1 when last checked). Suno updates often, so its version details are in one file, `references/suno-models.md`, and an AI with web search checks for newer models. For another one, name it: `Make this for Udio`. `references/music-platforms.md` covers Udio, ElevenLabs Music, Lyria/Gemini, MiniMax and ACE-Step. For anything else, paste `music-prompt.txt` from the song folder, which has the style and lyrics in one prompt.
+
+## Save a song from a chat AI
+
+Chat AIs can't write to your PC, so they reply with one bundle. Copy it, then run:
+
+```
+python scripts/save_song.py --clipboard
+```
+
+This splits the bundle into files and points out common problems. You can also save the reply as a text file and run `python scripts/save_song.py reply.txt`. An existing song is never overwritten; the new one is saved as `-v2`.
+
+## What's in a song folder
+
+```
+songs/kiss-me-in-paris/
+  title.txt
+  style.txt                 Style of Music
+  exclude.txt               Exclude Styles
+  settings.txt              settings for Suno or your music AI
+  lyrics.txt                lyrics only, ready to paste
+  music-prompt.txt          style and lyrics in one prompt, for any music AI
+  youtube-title.txt
+  youtube-description.txt
+  youtube-tags.txt
+  thumbnail-prompt.txt      thumbnail with title text
+  background-prompt.txt     video background without text
+  cover-prompt.txt          square album cover with title and artist
+  video-prompt.txt          only if you ask for an AI video
+  song.json                 artist, music AI, genre, BPM, mood and version
+  thumbnail.jpg             added once generated
+  background.jpg            added once generated
+  cover.jpg                 added once generated
+```
+
+Check a folder at any time with `python scripts/save_song.py --check songs/kiss-me-in-paris`.
+
+## Make the thumbnail, background and album cover
+
+- **An agent with image generation:** ask "Make the thumbnail, background and album cover for songs/kiss-me-in-paris".
+- **Any other image AI:** paste in the prompt file and attach your character's picture from `my/characters/`.
+
+The default look is in `references/artwork-guide.md`. Edit that file to change it for every AI.
+
+A song written with one AI can have its images made by another, because the prompts are saved in the folder. Then crop each download to the right size (needs `pip install pillow`):
+
+```
+python scripts/fit_image.py download.png songs/kiss-me-in-paris/thumbnail.jpg
+python scripts/fit_image.py download.png songs/kiss-me-in-paris/background.jpg --size 1920x1080
+python scripts/fit_image.py download.png songs/kiss-me-in-paris/cover.jpg --size 3000x3000
+```
+
+Check the spelling on every image before you upload it, because image AIs often get text wrong.
+
+## Install as a skill (optional)
+
+To use this from any folder, copy it to `~/.agents/skills/suno-music-studio/` for Codex or `~/.claude/skills/suno-music-studio/` for Claude Code, keeping `SKILL.md` at the top of that folder. Then ask: "Use the suno-music-studio skill to write a song".
+
+## Search your old chats
+
+Import a chat export (PDF, TXT or Markdown), then ask for a song by name:
+
+```
+python scripts/import_archive.py my-chat.pdf --output my/archive/my-chat.txt
+```
+
+PDFs need `pip install pymupdf`.
+
+## Share it on GitHub
+
+`.gitignore` leaves out `my/`, `songs/`, PDFs and audio files, so your lyrics, characters and chats stay on your PC. Upload with git or GitHub Desktop:
+
+```
+git init
+git add .
+git status
+```
+
+Check the `git status` list before you commit. **Don't drag the folder onto the GitHub website**, because that ignores `.gitignore` and would upload your private files.

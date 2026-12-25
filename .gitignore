@@ -1,0 +1,19 @@
+# Private: never upload these
+
+# Your profile, characters, old chats and cover examples
+/my/
+# Your songs: lyrics, tags, YouTube text and images
+/songs/
+
+# Chat exports and audio
+*.pdf
+*.mp3
+*.wav
+
+# Clutter
+__pycache__/
+.DS_Store
+Thumbs.db
+.env
+.claude/
+.codex/

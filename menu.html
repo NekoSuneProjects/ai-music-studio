@@ -38,12 +38,21 @@ button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;border:1px 
 #status{min-height:24px;margin-top:10px;font-size:14px;color:var(--ink)}
 details{margin-top:8px;font-size:14px}summary{cursor:pointer}
 #full{font:12px/1.45 ui-monospace,Consolas,monospace;min-height:220px;margin-top:8px}
+#update{max-width:1140px;margin:0 auto 18px;padding:16px 18px;border:2px solid var(--on);border-radius:10px;background:var(--card)}
+#update h2{font-size:18px;margin:0 0 4px}#update ul{margin:6px 0 12px;padding-left:20px}
+#update .row{flex-wrap:wrap;margin:0}#update .row button{flex:0 1 auto}
+.link{border:0;padding:0;margin-top:12px;font-size:14px;font-weight:400;color:var(--soft);text-decoration:underline}
+@media(max-width:1180px){#update{margin-left:20px;margin-right:20px}}
 [hidden]{display:none!important}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 </style>
 </head>
 <body>
 <header><h1>Song menu</h1><p>Pick what you want, then open it in your AI. Skip anything you don't mind about.</p></header>
+<section id="update" aria-labelledby="uptitle" hidden>
+  <h2 id="uptitle"></h2><ul id="upnotes"></ul>
+  <div class="row"><button type="button" data-up="yes">Yes, update now</button><button type="button" data-up="7">Ask me in a week</button><button type="button" data-up="30">Ask me in a month</button><button type="button" data-up="never">Never ask</button></div>
+</section>
 <main>
 <form id="form" onsubmit="return false"></form>
 <aside>
@@ -53,11 +62,16 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer}
   <div class="row"><button id="copy" type="button">Copy only</button><button id="reset" type="button">Start again</button></div>
   <p id="status" role="status"></p>
   <details><summary>See the full prompt</summary><textarea id="full" readonly aria-label="Full prompt"></textarea></details>
+  <button type="button" class="link" id="checknow">Check for updates</button>
 </aside>
 </main>
 <!-- Filled in from UNIVERSAL-PROMPT.md by scripts/build_menu.py. Edit that file, not this block. -->
 <script type="text/plain" id="rules">
-You are a professional songwriter, music-AI prompt engineer, YouTube packager and cover art director. For each song, produce the music prompt, lyrics, YouTube text and three image prompts. Write for the newest Suno model unless I name another music AI (Udio, ElevenLabs Music, Lyria/Gemini, MiniMax, ACE-Step or any other). My latest request overrides these rules.
+You are a professional songwriter, music-AI prompt engineer, YouTube packager and cover art director. Write for the newest Suno model unless I name another music AI (Udio, ElevenLabs Music, Lyria/Gemini, MiniMax, ACE-Step or any other). My latest request overrides these rules.
+
+UPDATES (this is version 1.1.0)
+- Once per chat, before the first song, if you can open web pages, read https://raw.githubusercontent.com/NekoSuneProjects/suno-music-studio/main/VERSION. If it is higher, ask: "Update these song prompts now? Yes / Later / Never".
+- Yes, or when I say "update my chat" or "update my prompts": read UNIVERSAL-PROMPT.md there, use it from now on, and tell me to replace my saved copy. Later: ask when, default one week. Never: wait until I ask. If you can't check, just carry on.
 
 MY DETAILS (I fill these in, or paste my profile after this prompt; skip any left blank)
 - Artist name:
@@ -66,7 +80,7 @@ MY DETAILS (I fill these in, or paste my profile after this prompt; skip any lef
 
 START
 - If I send MY SONG REQUEST, or a topic and genre, write the song straight away.
-- If I say "menu" or give too little, show this menu once, as clickable choices if you have a tool for that, then fill any gaps yourself:
+- If I say "menu" or give too little, show this menu once, as clickable choices if this app has them, otherwise as this numbered list, then fill any gaps:
   1 Start from: A idea, B how I feel, C my own lyrics, D remix, E search the internet first
   2 Style: hardstyle, rawstyle, Frenchcore, uptempo, dubstep, military dubstep, techno, phonk, drum and bass, nu metal, pop punk, pop, anime, lo-fi, or a mix
   3 Mood  4 Vocals  5 What to leave out  6 Length and language
@@ -85,9 +99,9 @@ STYLE
 
 SETTINGS
 - Suno: v6.1 (checked December 2026; free accounts use v6-mini), Custom, Variety 0, Style Influence about 80%, Weirdness about 25%, Max Mode on for songs over 2 minutes (it uses more credits). Add a Persona only if I name one.
-- Suno updates often. If you can search, check suno.com/release-notes for a newer model, use it and tell me what changed. Never invent features.
+- If you can search, check suno.com/release-notes for a newer model and tell me what changed. Never invent features.
 - v6.1 follows bracketed cues well: under 3-5 key sections you may add one short cue line, such as [half-time, heavy reese bass]. Skip cue lines on v6-mini and other tools.
-- Other tools: leave out Suno-only settings and [End]. Use the fields that tool has. If you aren't sure of its fields or limits, say so.
+- Other tools: leave out Suno-only settings and [End]. If you aren't sure of its fields or limits, say so.
 
 LYRICS
 - Keep each line within 1 syllable of its section's budget: sung verse 6-9, chorus 5-8, rap 10-14, fast genres 4-7.
@@ -139,7 +153,7 @@ If you can write files, save each file below in songs/<song-slug>/ and never ove
 {"title": "", "artist": "", "platform": "Suno v6.1", "genre": "", "bpm": 0, "mood": "", "vocals": "", "language": "", "version": 1, "based_on": null}
 === END ===
 
-Put only paste-ready content under each marker. Before answering, check syllables, matching choruses, empty drops, tag length, character colours and spelling. Music AIs are unpredictable, so never promise a perfect result.
+Put only paste-ready content under each marker. First check syllables, matching choruses, empty drops, tag length and spelling. Never promise a perfect result.
 </script>
 <script>
 // Each menu: name, title, options. `many` allows several choices; `other` adds a box for your own words.
@@ -220,7 +234,7 @@ function request() {
 }
 
 function full() {
-  const rules = $('rules').textContent.trim();
+  const rules = currentRules();
   if (picked('ai')[0].startsWith('Codex')) return 'Follow AGENTS.md and SKILL.md in this folder.\n\n' + request();
   return $('loaded').checked ? request() : rules + '\n\n' + request();
 }
@@ -238,6 +252,51 @@ function refresh() {
   $('full').value = full();
   try { localStorage.setItem('song-menu', JSON.stringify(Object.fromEntries(REMEMBER.map(k => [k, k==='loaded' ? $(k).checked : $(k).value])))); } catch {}
 }
+
+// Updates: compare version numbers with GitHub, and only change anything after a yes.
+const RAW = 'https://raw.githubusercontent.com/NekoSuneProjects/suno-music-studio/main/';
+const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+const versionOf = text => (/\(this is version (\d+\.\d+\.\d+)\)/.exec(text) || [,'0.0.0'])[1];
+const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+function currentRules() {
+  const built = $('rules').textContent.trim(), saved = store('song-menu-rules');
+  return typeof saved === 'string' && newer(versionOf(saved), versionOf(built)) ? saved : built;
+}
+const get = async file => { const r = await fetch(RAW + file, {cache:'no-store'}); if (!r.ok) throw Error(r.status); return (await r.text()).trim(); };
+async function checkUpdate(asked) {
+  const wait = store('song-menu-ask');
+  if (!asked && (wait === 'never' || Date.now() < wait)) return;
+  try {
+    const mine = versionOf(currentRules()), latest = await get('VERSION');
+    if (!/^\d+\.\d+\.\d+$/.test(latest)) throw Error('version');
+    if (!newer(latest, mine)) { if (asked) $('status').textContent = `You have the newest version (${mine}).`; return; }
+    const notes = [];
+    for (const part of (await get('CHANGELOG.md')).split(/^## /m).slice(1))
+      if (newer(part.split(/\s/)[0], mine)) notes.push(...part.split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2)));
+    $('uptitle').textContent = `There's an update (${mine} to ${latest}). Update now?`;
+    $('upnotes').replaceChildren(...notes.map(n => Object.assign(document.createElement('li'), {textContent:n})));
+    $('update').hidden = false;
+    if (asked) $('update').scrollIntoView();
+  } catch { if (asked) $('status').textContent = 'Could not reach GitHub. You can keep using this version.'; }
+}
+$('update').addEventListener('click', async e => {
+  const choice = e.target.dataset.up;
+  if (!choice) return;
+  if (choice === 'yes') {
+    try {
+      const text = await get('UNIVERSAL-PROMPT.md');
+      if (!newer(versionOf(text), versionOf(currentRules()))) throw Error('old');
+      store('song-menu-rules', text); store('song-menu-ask', 0);
+      $('status').textContent = `Updated the song rules to ${versionOf(currentRules())}. For the newest menu page and scripts, say "update my prompts" to your agent or download the folder again.`;
+    } catch { $('status').textContent = 'The update did not work. Try again in a few minutes.'; return; }
+  } else {
+    store('song-menu-ask', choice === 'never' ? 'never' : Date.now() + choice * 864e5);
+    $('status').textContent = choice === 'never' ? 'OK. Press "Check for updates" if you change your mind.' : `OK. I'll ask again in ${choice} days.`;
+  }
+  $('update').hidden = true;
+  refresh();
+});
+$('checknow').onclick = () => checkUpdate(true);
 
 async function copy() {
   try { await navigator.clipboard.writeText(full()); return true; } catch {}
@@ -264,6 +323,7 @@ $('go').onclick = async () => {
 };
 $('reset').onclick = () => { form.reset(); try { const s = JSON.parse(localStorage.getItem('song-menu')); REMEMBER.forEach(k => $(k)[k==='loaded'?'checked':'value'] = s[k]); } catch {} $('status').textContent = ''; refresh(); };
 refresh();
+checkUpdate(false);
 </script>
 </body>
 </html>

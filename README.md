@@ -17,9 +17,33 @@ Example: `Romantic Frenchcore about a first kiss in Paris, female vocal, 3 minut
 
 **Inside a chat:** once the AI has the prompt, type `menu`.
 
+**Which AIs show clickable buttons in the chat?** It depends on the app and mode. The skill uses buttons when the AI has them and a numbered list when it doesn't, so it works everywhere.
+
+| AI | In the chat |
+|---|---|
+| Claude, Claude Code | Clickable choices |
+| ChatGPT | Clickable choices in some chats, otherwise the numbered list |
+| Gemini CLI | Clickable choices |
+| Codex, Cursor | Clickable choices in Plan mode; other modes vary |
+| Gemini app, Grok and others | Numbered list, or use `menu.html` |
+
+Checked December 2026. `menu.html` gives everyone the same buttons.
+
 **One-tap menu in ChatGPT:** make a custom GPT, or a project, with `UNIVERSAL-PROMPT.md` as its instructions. In a custom GPT, add `Menu` as a conversation starter and turn on web search and image generation. Then tick "This chat already has the song rules" in `menu.html` for a much shorter paste.
 
 If you edit `UNIVERSAL-PROMPT.md`, run `python scripts/build_menu.py` to update the menu.
+
+## Updates
+
+Before the first song in a session, the AI checks GitHub for a newer version. If there is one, it shows what changed and asks:
+
+- **Yes:** updates now. Your `my/` and `songs/` folders are never touched.
+- **Later:** asks again in a week, or whenever you say.
+- **Never:** stays on your version. Say "update my prompts" or "update my chat" when you want the newest one.
+
+Agents use `scripts/update.py` for this, and `menu.html` asks with buttons. A chat AI can only check if it can open web pages, and it only remembers "later" or "never" for that chat unless it has memory. Updating a chat doesn't change a prompt you saved in a project or custom GPT, so paste the new one there.
+
+If you downloaded a ZIP, the files an update replaces are kept in `my/backups/`. If you use git and have changed the files yourself, the update stops instead of overwriting your work.
 
 ## Make it yours (optional)
 
@@ -119,3 +143,7 @@ git status
 ```
 
 Check the `git status` list before you commit. **Don't drag the folder onto the GitHub website**, because that ignores `.gitignore` and would upload your private files.
+
+## Contribute
+
+New genres, music AIs and fixes are welcome. See `CONTRIBUTING.md`. Free to use and change under the [MIT licence](LICENSE).

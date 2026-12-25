@@ -1,0 +1,12 @@
+# Changes
+
+Newest first. The update question shows these lines to users, so keep them short and plain.
+
+## 1.1.0
+- Asks before updating: yes, later or never
+- Menu page shows when a newer version is out
+- Uses clickable choices in every AI that has them
+- MIT licence, so anyone can use and improve it
+
+## 1.0.0
+- First public version: song rules, clickable menu, YouTube text, cover and thumbnail prompts, Suno v6.1

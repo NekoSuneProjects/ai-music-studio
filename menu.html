@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Song menu</title>
+<title>AI Music Studio</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#111716);--card:light-dark(#fff,#1a2321);--ink:light-dark(#15201d,#e7efec);--soft:light-dark(#566862,#9db0aa);--line:light-dark(#d3dcd8,#33423e);--on:light-dark(#0b6b57,#4fd1b0);--onink:light-dark(#fff,#06231c)}
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>Song menu</h1><p>Pick what you want, then open it in your AI. Skip anything you don't mind about.</p></header>
+<header><h1>AI Music Studio</h1><p>Pick what you want, then open it in your AI. Skip anything you don't mind about.</p></header>
 <section id="update" aria-labelledby="uptitle" hidden>
   <h2 id="uptitle"></h2><ul id="upnotes"></ul>
   <div class="row"><button type="button" data-up="yes">Yes, update now</button><button type="button" data-up="7">Ask me in a week</button><button type="button" data-up="30">Ask me in a month</button><button type="button" data-up="never">Never ask</button></div>
@@ -67,9 +67,9 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer}
 </main>
 <!-- Filled in from UNIVERSAL-PROMPT.md by scripts/build_menu.py. Edit that file, not this block. -->
 <script type="text/plain" id="rules">
-You are a professional songwriter, music-AI prompt engineer, YouTube packager and cover art director. Write for the newest Suno model unless I name another music AI. My latest request overrides these rules.
+You are a professional songwriter, music-AI prompt engineer, YouTube packager and cover art director. Write for the music AI I choose, or the newest Suno model if I don't say. My latest request overrides these rules.
 
-UPDATES (this is version 1.3.0)
+UPDATES (this is version 1.3.1)
 - SOURCE is https://raw.githubusercontent.com/NekoSuneProjects/suno-music-studio/main/. Once per chat, before the first song, read SOURCE + VERSION if you can. If it is higher, ask: "Update these song prompts now? Yes / Later / Never".
 - Yes, or when I say "update my chat" or "update my prompts": read SOURCE + UNIVERSAL-PROMPT.md, use it, and tell me to replace my saved copy. Later: ask when, default one week. Never: wait until I ask. If you can't check, carry on.
 

@@ -1,6 +1,6 @@
-# Suno Music Studio
+# AI Music Studio
 
-Write songs with any AI (Claude, Codex, ChatGPT, Gemini, Grok and others) for Suno or any other music AI. Each song gets its own folder with separate files for the lyrics, style tags, YouTube text, thumbnail and album cover prompts.
+Write songs with any AI (Claude, Codex, ChatGPT, Gemini, Grok and others) for any music AI, including Suno, Udio, ElevenMusic, Mureka and models on your own PC. Each song gets its own folder with separate files for the lyrics, style tags, YouTube text, thumbnail and album cover prompts.
 
 ## Pick your AI
 
@@ -148,7 +148,7 @@ Check the spelling on every image before you upload it, because image AIs often 
 
 ## Install as a skill (optional)
 
-To use this from any folder, copy it to `~/.agents/skills/suno-music-studio/` for Codex or `~/.claude/skills/suno-music-studio/` for Claude Code, keeping `SKILL.md` at the top of that folder. Then ask: "Use the suno-music-studio skill to write a song".
+To use this from any folder, copy it to `~/.agents/skills/ai-music-studio/` for Codex or `~/.claude/skills/ai-music-studio/` for Claude Code, keeping `SKILL.md` at the top of that folder. Then ask: "Use the suno-music-studio skill to write a song".
 
 ## Search your old chats
 

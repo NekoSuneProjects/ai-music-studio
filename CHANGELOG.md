@@ -2,6 +2,9 @@
 
 Newest first. The update question shows these lines to users, so keep them short and plain.
 
+## 1.3.1
+- New name: AI Music Studio, because it works with any music AI and not only Suno
+
 ## 1.3.0
 - Choose your music AI: Suno, Udio, ElevenMusic, Google Flow Music, Mureka, LumiMusic, Treblo, Soundverse, Tad AI, MusicAI, MusicGPT, Musicful, Freebeat, FlexClip, Stable Audio, AIVA, SOUNDRAW, Canva and more, or paste a link to any other site
 - Models you can run on your own PC: ACE-Step, HeartMuLa, YuE2 and DiffRhythm 2

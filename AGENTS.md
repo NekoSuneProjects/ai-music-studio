@@ -1,6 +1,6 @@
-# Suno Music Studio: instructions for any AI agent
+# AI Music Studio: instructions for any AI agent
 
-This folder is a songwriting studio for Suno, other music AIs and YouTube. These instructions apply to Codex, Claude Code, Gemini CLI, Cursor, Copilot and any other agent that can read files.
+This folder is a songwriting studio for any music AI and YouTube. These instructions apply to Codex, Claude Code, Gemini CLI, Cursor, Copilot and any other agent that can read files.
 
 ## Check for updates first
 Once per session, before the first song job, run `python scripts/update.py`. Continue straight away if it says `UP TO DATE`, `SKIP` or `COULD NOT CHECK`.

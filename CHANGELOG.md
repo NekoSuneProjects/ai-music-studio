@@ -2,6 +2,11 @@
 
 Newest first. The update question shows these lines to users, so keep them short and plain.
 
+## 1.2.3
+- Suno prices now show the normal monthly cost, with the yearly sale price listed separately
+- Plan table now covers editing, remixing, adding vocals and audio uploads
+- Free users are no longer told to edit one part of a song, because Free can't do that
+
 ## 1.2.2
 - Full Suno plan table, with credits and monthly download limits
 - Warns Free users that songs can't be downloaded for YouTube or Spotify

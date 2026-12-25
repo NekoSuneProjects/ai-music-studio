@@ -16,19 +16,28 @@ From Suno's plans page, December 2026. Prices are in pounds and change, so check
 
 | | Free | Pro | Premier | Platinum |
 |---|---|---|---|---|
-| Price a month (billed yearly) | £0 | £8 (£6) | £22 (£18) | £90 (£75) |
+| **Price, paying monthly** | £0 | £8 | £22 | £90 |
+| Yearly sale price, per month * | £0 | £6 | £18 | £75 |
 | Models | v6-mini | v6.1, v6.1-wild, v6 family | same | same |
 | Song credits | 50 a day | 2,500 a month | 10,000 a month | 15,000 a month |
 | **Song downloads** | **None** | 20 a month | 60 a month | 120 a month |
 | Commercial use rights | No | Yes | Yes | Yes |
-| Exclude Styles, Max Mode, Weirdness, Style Influence, Personalize * | No | Yes | Yes | Yes |
+| Exclude Styles, Max Mode, Weirdness, Style Influence, Personalize ** | No | Yes | Yes | Yes |
 | Your own voice, custom models | No | Yes | Yes | Yes |
 | Stem separation | No | 2 types | 3 types | 3 types |
 | Suno Studio | No | No | Yes | Yes |
+| Remix: extend, cover, change speed | Yes | Yes | Yes | Yes |
+| Edit: crop, fade, replace or add a section | No | Yes | Yes | Yes |
+| Add vocals or an instrumental to a song | No | Yes | Yes | Yes |
+| Inspire, Magic Song Descriptions | No | Yes | Yes | Yes |
+| Longest audio upload | 8 min | 30 min | 30 min | 30 min |
+| Generations at once | 4, shared queue | 10, priority | 10, priority | 10, priority |
 | Extra credits and downloads to buy | No | Yes | Yes | Yes |
 | Visual credits for images and video | No | No | No | 20,000 a month |
 
-\* Reported by people using the app; the plans page doesn't list these. If the user sees something different, believe their screen.
+\* Seen on sale in December 2026 and may have ended. Quote the monthly price unless the user asks about yearly.
+
+\*\* Reported by people using the app; the plans page doesn't list these. If the user sees something different, believe their screen.
 
 A normal generation costs 10 credits and makes two songs, so Free is about 10 songs a day. Max Mode costs more.
 
@@ -70,7 +79,7 @@ These are this skill's recommendations, not Suno's rules.
   ```
   Use cues on the 3-5 moments that matter, not on every section. Never put cues in ( ), because those can be sung.
 - **Duets:** tag who sings, e.g. `[Verse 2: female]`, `[Chorus: duet]`. With a custom voice, still leave the lead's sections untagged.
-- **Fix, don't restart:** if one part is wrong, ask Suno to edit only that part.
+- **Fix, don't restart:** if one part is wrong, ask Suno to edit only that part. Editing needs Pro or higher; on Free, fix the lyric or style and generate again.
 - **Syllable budgets, clean text, `[End]`:** keep them. They are about singing, not the model.
 
 On v6, v6-wild and v6-mini, use the shorter style and one-word tags from `SKILL.md`, without cue lines.

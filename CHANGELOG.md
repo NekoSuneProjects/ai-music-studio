@@ -2,6 +2,9 @@
 
 Newest first. The update question shows these lines to users, so keep them short and plain.
 
+## 1.2.1
+- Explains who owns your song on Free and paid Suno plans
+
 ## 1.2.0
 - Asks for your Suno plan: Free, Pro, Premier or Platinum
 - Free plan no longer gets settings it can't use, such as Exclude Styles, Max Mode, Weirdness and Style Influence

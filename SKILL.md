@@ -44,9 +44,10 @@ Prefer the user's **latest explicit request** over anything here, in the profile
 - **Not available:** Exclude Styles, Max Mode, Weirdness, Style Influence, Personalize, custom voices and the full v6.1 models. Never list them or tell the user to change them.
 - **Things the user doesn't want:** turn each one into what they do want, inside the style. "No screaming" becomes "smooth clean singing", "no autotune" becomes "natural raw vocal", "no EDM" becomes "live band, real drums". Never write "no X" in the style. Leave out the Exclude Styles block and `exclude.txt`.
 - **Make up for the rest in the words:** put the genre, BPM and vocal first in the style, use 6–8 descriptors, keep to one main genre, and aim for about 2 minutes with short, even lines. Use one-word section tags without cue lines. Make two or three takes and keep the best.
-- **Rights:** songs made on Free are not for commercial use, and upgrading later may not change that. Say so if the user wants to monetise or release the song.
+- **Rights:** Suno owns songs made on Free, and they are for personal, non-commercial use only. If the user mentions Spotify, DistroKid, monetising or selling, tell them before you write: upgrading later doesn't cover old Free songs, so make the song on a paid plan.
 
 **Pro, Premier and Platinum:**
+- **Rights:** the user owns the song and can use it commercially, if they download it through Suno within their plan's limit. Exceptions are in `references/suno-models.md`.
 - **Mode:** Custom (Advanced).
 - **Model:** the default in `references/suno-models.md` (now `v6.1`). Use the "wild" version only when the user wants something experimental.
 - **Variety: 0.** Above 0, Suno rewrites your style prompt, which is a major cause of drift.
@@ -450,7 +451,7 @@ Save each finished song in `songs/<song-slug>/`. The slug is the title in lowerc
   5. 3–5 hashtags on the last line.
 - **Tags:** one comma-separated line of 15–25 tags, under 450 characters (YouTube's limit is 500). Order them from specific to broad: song name, song name plus genre, genre, subgenre, mood, theme, use (e.g. "gaming music"), channel.
 - Keep tags truthful. No artist names unless they are really on the track, and no unrelated trending words. YouTube treats misleading metadata as a policy violation.
-- Remind the user once per session to check YouTube's altered or synthetic content question when uploading, and to check that their music AI plan allows commercial use before monetising.
+- Remind the user once per session to check YouTube's altered or synthetic content question when uploading, and to check the rights before monetising (for Suno, "Who owns the song" in `references/suno-models.md`).
 
 ## 22. Thumbnail, background and album cover
 **Read `references/artwork-guide.md` before writing an image prompt.** It holds the character designs, house style, professional checklist and prompt template.
@@ -473,6 +474,7 @@ Suno is the default. If the user names another tool (Udio, ElevenLabs Music, Lyr
 - **Sequels:** keep the characters and story facts from the earlier song, and pick up where it ended.
 - **Same song in several genres:** make a full version for each with section 12, each in its own folder.
 - **Real people, companies and accusations:** write about the feeling or the issue, not claims about a named person. Don't state an allegation as fact, and don't target private people.
+- **"Who owns my song?" or releasing it:** answer from "Who owns the song" in `references/suno-models.md`. Give the facts and the link, not legal advice.
 - **Store genre (DistroKid and similar):** suggest the closest primary and secondary genre, and say that the store's own current list decides.
 
 ## Example (v2 rules)

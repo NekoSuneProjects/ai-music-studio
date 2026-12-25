@@ -18,9 +18,27 @@ Suno changes models often. This is the only file with version details, so update
 | Exclude Styles, Max Mode, Weirdness, Style Influence, Personalize | No | Yes | Yes | Yes |
 | Custom voices, stem separation | No | Yes | Yes | Yes |
 | Suno Studio | No | No | Yes | Yes |
-| Commercial use | No | Yes | Yes | Yes |
+| You own the song, with commercial use | No | Yes | Yes | Yes |
 
 The second row comes from users of the app, not from a Suno page. If the user sees something different, believe their screen and change this table.
+
+## Who owns the song
+A summary of Suno's terms (effective 3 September 2026), not legal advice.
+
+| | Free | Pro or higher |
+|---|---|---|
+| Who owns the song Suno makes | Suno | You |
+| Spotify, DistroKid, YouTube monetising, selling | No: personal, non-commercial use only | Yes, if you download it through Suno within your plan's monthly download limit |
+| After you change plan | Upgrading doesn't give you rights to older Free songs by default | You keep the rights if you cancel |
+
+- What counts is the plan you had **when the song was made**. To release a song made on Free, make it again on a paid plan.
+- Lyrics you wrote yourself stay yours on every plan.
+- **Remixes made with other users' songs** through Suno's remix feature are shared, and are non-commercial on every plan.
+- Suno doesn't promise that a song will get copyright protection, even on a paid plan.
+- A custom voice may only be your own voice.
+- Suno's terms name Pro and Premier. Platinum sits above them, so check the terms if you're on it.
+
+Sources: [Suno terms](https://suno.com/terms), [who owns the music](https://help.suno.com/en/articles/2416769), [Free plan rights](https://help.suno.com/en/articles/9601601), [songs made before subscribing](https://help.suno.com/en/articles/2425729)
 
 ## What v6.1 does better (from Suno)
 - Clearer vocals and instruments, and better pronunciation across languages

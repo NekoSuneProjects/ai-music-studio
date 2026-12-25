@@ -1,6 +1,6 @@
 ---
 name: suno-music-studio
-description: Create, revise, remix and organise AI songs for any artist. Uses the newest Suno model by default (v6.1), and adapts to Udio, ElevenLabs Music, Lyria, MiniMax, ACE-Step and other music AIs. Outputs a copy-ready Title, Style of Music, Exclude Styles, slider settings and sync-safe structured lyrics, plus YouTube title, description, tags and professional thumbnail, background and album cover prompts, saved in one folder per song. Built to stop vocal dropouts, rushed or out-of-sync vocals, glitches, cut-off endings and genre drift. Works in ChatGPT, Claude, Grok, Codex or any AI that can read this file.
+description: Create, revise, remix and organise AI songs for any artist. Uses the newest Suno model by default (v6.1), and adapts to Udio, ElevenMusic, Google Flow Music, Mureka, LumiMusic, Treblo, ACE-Step and any other music AI. Outputs a copy-ready Title, Style of Music, Exclude Styles, slider settings and sync-safe structured lyrics, plus YouTube title, description, tags and professional thumbnail, background and album cover prompts, saved in one folder per song. Built to stop vocal dropouts, rushed or out-of-sync vocals, glitches, cut-off endings and genre drift. Works in ChatGPT, Claude, Grok, Codex or any AI that can read this file.
 ---
 
 # Suno Music Studio
@@ -37,7 +37,9 @@ Prefer the user's **latest explicit request** over anything here, in the profile
 | Muffled vocal | Dense instrumentation | "clear upfront vocals, vocal-forward mix, spacious mix" and fewer instruments |
 
 ## 3. Suno settings (always tell the user; Suno only)
-**Check the user's Suno plan first.** Look in `my/profile.md`. If it isn't there, ask once: "Which Suno plan do you have? Free / Pro / Premier / Platinum", with clickable choices if you can. Save the answer in the profile if you have file access. If they don't know, give both sets.
+**First, which music AI?** If `my/profile.md` or the user doesn't say, ask once along with the plan: Suno, Udio, ElevenMusic, Google Flow Music, Mureka, LumiMusic, Treblo, or another by name or link. For anything but Suno, skip this section and use section 23.
+
+**Then check the user's Suno plan.** Look in `my/profile.md`. If it isn't there, ask once: "Which Suno plan do you have? Free / Pro / Premier / Platinum", with clickable choices if you can. Save the answer in the profile if you have file access. If they don't know, give both sets.
 
 **Free plan:**
 - **Use:** `v6-mini`, Custom mode, with Style and Lyrics only.
@@ -351,10 +353,11 @@ For an artist who isn't listed, work out their genre, BPM, signature instruments
 ## 16. Song menu (when the user starts a new song)
 Show the menu when the user says "menu", or asks for a song without enough detail. If they already gave a topic and genre, or a filled-in `MY SONG REQUEST`, skip it and write the song.
 
-- **If this app has a tool that shows clickable choices**, use it. It may be called `AskUserQuestion` (Claude Code), `ask_user` (Gemini CLI), `request_user_input` (Codex) or `AskQuestion` (Cursor). Check your own tool list; don't pretend to have one, and use the numbered menu if the call fails. Ask at most four questions at a time: start, style, mood, vocals; then exclusions, language and length, artwork.
+- **If this app has a tool that shows clickable choices**, use it. It may be called `AskUserQuestion` (Claude Code), `ask_user` (Gemini CLI), `request_user_input` (Codex) or `AskQuestion` (Cursor). Check your own tool list; don't pretend to have one, and use the numbered menu if the call fails. Ask at most four questions at a time: music AI and plan first if you don't know them; then start, style, mood, vocals; then exclusions, language and length, artwork.
 - **Otherwise** show this numbered menu:
 
 > **Let's build your song. Reply like `1A 2C, mood epic`, or just use your own words.**
+> 0. **Music AI and plan:** Suno, Udio, ElevenMusic, Google Flow Music, Mureka, LumiMusic, Treblo, or any other site (name or link); Free or which paid plan. *(Leave this line out if you already know.)*
 > 1. **Start from:** A) An idea or story B) How I'm feeling C) My own lyrics (paste them) D) Remix a song E) Look something up on the internet first
 > 2. **Style:** A) Euphoric hardstyle B) Rawstyle C) Frenchcore D) Uptempo E) Dubstep F) Full-power dubstep G) Military dubstep H) Hard techno I) Phonk J) Drum and bass K) Nu metal / rap rock L) Pop punk M) Pop N) Anime / J-pop O) J-core P) Synthwave Q) Lo-fi R) Hybrid (name two) S) Sounds like (name a song or artist)
 > 3. **Mood:** happy, romantic, sad, angry, epic, hopeful, dark, calm, hype
@@ -428,12 +431,12 @@ Save each finished song in `songs/<song-slug>/`. The slug is the title in lowerc
 |---|---|
 | `title.txt` | Song title only |
 | `style.txt` | Style of Music only |
-| `exclude.txt` | Exclude Styles only; skip it on Suno Free |
+| `exclude.txt` | Exclude Styles only; skip it on Suno Free and in tools with no exclude box |
 | `settings.txt` | Tool name and its settings, with Persona if any |
-| `lyrics.txt` | Lyrics and section tags only, ready to paste into Suno |
+| `lyrics.txt` | Lyrics and section tags only, ready to paste into the music AI |
 | `youtube-title.txt`, `youtube-description.txt`, `youtube-tags.txt` | Section 21 |
 | `thumbnail-prompt.txt`, `background-prompt.txt`, `cover-prompt.txt` | Section 22 |
-| `song.json` | `title`, `artist`, `platform`, `genre`, `bpm`, `mood`, `vocals`, `language`, `suno_plan`, `version`, `based_on` (the original song and archive pages, or `null`) |
+| `song.json` | `title`, `artist`, `platform`, `genre`, `bpm`, `mood`, `vocals`, `language`, `plan`, `version`, `based_on` (the original song and archive pages, or `null`) |
 | `video-prompt.txt` | Only when the user wants an AI video (section 24) |
 | `music-prompt.txt` | Style, exclusions and lyrics in one prompt; the save script writes it, so don't write it yourself |
 | `thumbnail.jpg`, `background.jpg`, `cover.jpg` | The images, once they really exist |
@@ -466,7 +469,7 @@ Save each finished song in `songs/<song-slug>/`. The slug is the title in lowerc
 - Crop to size with `python scripts/fit_image.py <image> songs/<song-slug>/thumbnail.jpg`. Use `background.jpg --size 1920x1080` and `cover.jpg --size 3000x3000` for the others.
 
 ## 23. Other music AIs
-Suno is the default. If the user names another tool (Udio, ElevenLabs Music, Lyria or Gemini, MiniMax, ACE-Step or anything else), read `references/music-platforms.md` and adapt the fields. The lyric, genre and artwork rules here still apply; section 3 settings are for Suno only. The save script also writes `music-prompt.txt`, one combined prompt for tools with a single text box.
+Suno is the default. If the user names any other tool or gives a link, read `references/music-platforms.md`. It has each site's free and paid limits, downloads, rights and boxes, and how to look up a site that isn't listed. Tell the user the limits of their plan before you make a YouTube pack or release, then adapt the fields. The lyric, genre and artwork rules here still apply; section 3 settings are for Suno only. The save script also writes `music-prompt.txt`, one combined prompt for tools with a single text box.
 
 ## 24. Other common requests
 - **Short clip (30 seconds to 1 minute):** Suno often runs long. Write 20–60 words in 2–3 tiny sections, e.g. `[Hook]`, `[Drop]`, `[Hook]`, `[End]`, built on one repeated phrase. Say that it may need trimming.

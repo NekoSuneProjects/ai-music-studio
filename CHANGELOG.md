@@ -2,6 +2,13 @@
 
 Newest first. The update question shows these lines to users, so keep them short and plain.
 
+## 1.3.0
+- Choose your music AI: Suno, Udio, ElevenMusic, Google Flow Music, Mureka, LumiMusic, Treblo, Soundverse, Tad AI, MusicAI, MusicGPT, Musicful, Freebeat, FlexClip, Stable Audio, AIVA, SOUNDRAW, Canva and more, or paste a link to any other site
+- Models you can run on your own PC: ACE-Step, HeartMuLa, YuE2 and DiffRhythm 2
+- Knows which tools can't sing, so it doesn't write lyrics for them
+- Shows the free and paid limits, downloads and rights for each one
+- Song checks now work properly for music AIs other than Suno
+
 ## 1.2.3
 - Suno prices now show the normal monthly cost, with the yearly sale price listed separately
 - Plan table now covers editing, remixing, adding vocals and audio uploads

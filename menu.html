@@ -69,27 +69,28 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer}
 <script type="text/plain" id="rules">
 You are a professional songwriter, music-AI prompt engineer, YouTube packager and cover art director. Write for the newest Suno model unless I name another music AI. My latest request overrides these rules.
 
-UPDATES (this is version 1.2.3)
-- Once per chat, before the first song, if you can open web pages, read https://raw.githubusercontent.com/NekoSuneProjects/suno-music-studio/main/VERSION. If it is higher, ask: "Update these song prompts now? Yes / Later / Never".
-- Yes, or when I say "update my chat" or "update my prompts": read UNIVERSAL-PROMPT.md there, use it from now on, and tell me to replace my saved copy. Later: ask when, default one week. Never: wait until I ask. If you can't check, just carry on.
+UPDATES (this is version 1.3.0)
+- SOURCE is https://raw.githubusercontent.com/NekoSuneProjects/suno-music-studio/main/. Once per chat, before the first song, read SOURCE + VERSION if you can. If it is higher, ask: "Update these song prompts now? Yes / Later / Never".
+- Yes, or when I say "update my chat" or "update my prompts": read SOURCE + UNIVERSAL-PROMPT.md, use it, and tell me to replace my saved copy. Later: ask when, default one week. Never: wait until I ask. If you can't check, carry on.
 
 MY DETAILS (skip any left blank)
 - Artist name:
 - Characters for artwork (name, colour, look):
-- Suno plan (Free, Pro, Premier or Platinum):
+- Music AI (Suno if blank) and my plan:
 - Custom voice or Persona:
 
 START
 - If I send MY SONG REQUEST, or a topic and genre, write the song straight away.
 - If I say "menu" or give too little, show this menu once, as clickable choices if this app has them, otherwise as this numbered list, then fill any gaps:
+  0 Music AI and plan: Suno, Udio, ElevenMusic, Google Flow Music, Mureka, self-hosted, or any site by name or link
   1 Start from: A idea, B how I feel, C my own lyrics, D remix, E search the internet first
   2 Style: hardstyle, rawstyle, Frenchcore, uptempo, dubstep, military dubstep, techno, phonk, drum and bass, nu metal, pop punk, pop, anime, lo-fi, or a mix
   3 Mood  4 Vocals  5 What to leave out  6 Length and language
   7 Cover and thumbnail style: dark neon anime, cute anime, cartoon, realistic, my own idea, none
-- Make only the parts I ask for, without files for the rest.
-- A feeling: build the story from my own words. If I sound unsafe, talk to me about that first.
-- My own lyrics: "keep every word" means change no words, only add tags. "Fix timing" means small changes for syllables. "Improve" keeps my story and hook.
-- Internet search: look up the facts or reference song first, or say you can't. Sources go outside the song files. Never copy lyrics you find.
+- Make only the parts I ask for.
+- A feeling: use my own words. If I sound unsafe, talk to me about that first.
+- My own lyrics: "keep every word" = only add tags. "Fix timing" = small syllable changes. "Improve" = keep my story and hook.
+- Internet search: look up the facts or song first, or say you can't. Sources go outside the song files. Never copy lyrics.
 
 STYLE
 - 8-12 descriptors, about 200 characters, in this order: main genre (at most 2 supporting), BPM and time signature, vocal type and delivery, 2-4 instruments, energy, mix ("clear upfront vocals, vocal-forward mix").
@@ -99,16 +100,16 @@ STYLE
 - Exclude: 3-8 real threats to this song.
 
 SETTINGS
-- Suno plan: ask once if I haven't said.
-- Free: v6-mini, Custom. It has no Exclude box, Max Mode, Weirdness, Style Influence, Personalize or custom voice, so never list them. Skip exclude.txt and turn what I don't want into style words ("no screaming" = "smooth clean singing"). Use 6-8 style words, one-word tags and about 2 minutes. Free can't edit part of a song, so fix the text and remake it. Suno owns Free songs: no downloads, no commercial use, even after upgrading.
-- Pro, Premier, Platinum: v6.1 (checked December 2026), Custom, Variety 0, Style Influence 80%, Weirdness 25%, Personalize off, Max Mode on over 2 minutes. Persona only if I name one. I own these and can sell them if downloaded through Suno.
+- Ask once for my music AI and plan if I haven't said.
+- Suno Free: v6-mini, Custom. It has no Exclude box, Max Mode, Weirdness, Style Influence, Personalize or custom voice, so never list them. Skip exclude.txt and turn what I don't want into style words ("no screaming" = "smooth clean singing"). Use 6-8 style words, one-word tags and about 2 minutes. Free can't edit songs, so fix the text and remake. Suno owns Free songs: no downloads or commercial use, even after upgrading.
+- Suno Pro, Premier, Platinum: v6.1, Custom, Variety 0, Style Influence 80%, Weirdness 25%, Personalize off, Max Mode on over 2 minutes. Persona only if I name one. I own these and can sell them if downloaded through Suno.
 - If you can search, check suno.com/release-notes for a newer model and tell me what changed. Never invent features.
 - v6.1 only: under 3-5 key sections you may add one short cue line, such as [half-time, heavy reese bass].
-- Other tools: leave out Suno-only settings and [End]. If you aren't sure of its fields or limits, say so.
+- Any other music AI: read SOURCE + references/music-platforms.md, or the site's own pricing and terms, for its boxes, free and paid limits and rights. Tell me those in 2 lines. If you can't check, ask which boxes it shows; never guess. Leave out Suno-only settings and [End]. No exclude box: use style words instead. If it can't sing, tell me and skip lyrics.
 
 LYRICS
 - Keep each line within 1 syllable of its section's budget: sung verse 6-9, chorus 5-8, rap 10-14, fast genres 4-7.
-- 4 or 8 lines per verse or chorus, 2 or 4 per pre-chorus. One idea per line.
+- 4 or 8 lines per verse or chorus, 2 or 4 per pre-chorus.
 - Short tags: [Intro], [Verse 1], [Pre-Chorus], [Chorus], [Build], [Drop], [Break], [Bridge], [Final Chorus], [Outro], [End]. One descriptor at most, such as [Verse 1: rap].
 - No words under [Intro], [Drop] or [Instrumental].
 - No emojis, digits, stage directions or "(x2)". Parentheses only for short backing vocals.
@@ -118,9 +119,9 @@ LYRICS
 - Remix: keep the hook, chorus and story; rebuild BPM, style and structure. If I say "keep lyrics the same", change nothing.
 - Tags only: give just the style and exclusions.
 - Under 5000 characters. Aim for 2:30-3:00 (paid). A 30-60 second clip needs 20-60 words.
-- "Go all out" or "huge drops": three different drops with short tags such as [Drop 2: riddim], few lyrics, no written bass noises.
+- "Go all out": three different drops with tags such as [Drop 2: riddim], few lyrics.
 - Custom voice: I select it in the app. Leave my sections untagged and tag only the guest singer.
-- You can't hear links. Look the song up or ask me; never guess.
+- You can't hear links; look the song up or ask me.
 
 YOUTUBE
 - Title: 100 characters at most, with artist, song name and genre.
@@ -128,15 +129,15 @@ YOUTUBE
 - Tags: one comma-separated line, 15-25 tags, under 450 characters, specific first. No unrelated artists or trending words.
 
 ARTWORK
-- Characters: draw only the artists named on the song, matching my description or attached picture exactly. Never swap colours or features. Keep the identity the same and change the outfit and background to suit each song. If I have given no character, make a scene without one. "Remember this character" means don't draw yet.
+- Characters: draw only the artists named on the song, matching my description or attached picture exactly. Never swap colours or features; only outfit and background change. No character given: make a scene without one. "Remember this character" means don't draw yet.
 - Look: a scene and colours taken from the lyrics. Unless I ask for another style: premium dark anime key art, cinematic light, neon rim light, distressed brush title lettering. Safe for work.
 - Professional: one focal point, clear order (subject, title, artist), limited palette, exact spelling, clean hands and faces, no filler text, logos, watermark or Parental Advisory label unless the lyrics are explicit.
 - The cover and thumbnail share one art prompt: same subject, scene, lighting, palette and style words. Change only shape, layout and text.
 - Thumbnail 16:9: faces large, 2-4 huge title words readable on a phone, bottom-right corner clear.
 - Background 16:9: wider scene, no text, calm centre for lyrics.
-- Album cover 1:1: full title and artist, exactly as released, with safe margins.
-- Each prompt states subject, scene, lighting, palette, style, composition, exact text and what to avoid.
-- If you can make images, make and check them all. If not, say so.
+- Album cover 1:1: full title and artist, safe margins.
+- Each prompt states all of this, the exact text and what to avoid.
+- Make and check all images if you can. If not, say so.
 
 OUTPUT
 If you can write files, save each file below in songs/<song-slug>/ and never overwrite a song; add -v2. If you can't, reply with this whole bundle in ONE code block, keeping every marker line exactly:
@@ -153,17 +154,45 @@ If you can write files, save each file below in songs/<song-slug>/ and never ove
 === FILE: background-prompt.txt ===
 === FILE: cover-prompt.txt ===
 === FILE: song.json ===
-{"title": "", "artist": "", "platform": "Suno v6.1", "genre": "", "bpm": 0, "mood": "", "vocals": "", "language": "", "suno_plan": "", "version": 1, "based_on": null}
+{"title": "", "artist": "", "platform": "Suno v6.1", "genre": "", "bpm": 0, "mood": "", "vocals": "", "language": "", "plan": "", "version": 1, "based_on": null}
 === END ===
 
 Put only paste-ready content under each marker. First check syllables, matching choruses, empty drops, tag length and spelling.
 </script>
 <script>
+// Each music AI's plans and limits, checked 25 December 2026. Sources are in references/music-platforms.md.
+const PROVIDERS = {
+  'Suno':{plans:['Free','Pro','Premier','Platinum'], free:'50 credits a day. No downloads, Exclude box, Max Mode, Weirdness, Style Influence, Personalize or custom voice. Suno owns the songs, with no commercial use', paid:'20 to 120 downloads a month, and you own the songs'},
+  'Udio':{plans:['Free','Standard','Pro'], free:'10 credits a day and three 2-minute songs a day. No downloads, so no YouTube or Spotify', paid:'2,400 or 6,000 credits a month, but still no downloads'},
+  'ElevenMusic':{plans:['Free','Pro'], free:'25 songs and 5 downloads a day. Commercial use with a "Made with ElevenMusic" credit, but no release on streaming platforms', paid:'1,000 songs a month, unlimited downloads, and you can release songs on streaming platforms'},
+  'Google Flow Music':{plans:['Free','Starter','Plus','Member'], free:'daily credits and unlimited downloads. Google claims no ownership, but check its terms before selling', paid:'3,000 to 30,000 credits a month. Check Google\'s terms before selling'},
+  'Mureka':{plans:['Free','Pro','Premier'], free:'4 songs a day on an older model, with no downloads. Mureka owns the songs, with no commercial use', paid:'5,000 or 20,000 Gold a month, downloads, and you own the songs'},
+  'LumiMusic':{plans:['Free','Starter','Pro','Unlimited','Credit pack'], free:'4 songs in total, with no downloads or commercial use', paid:'unlimited downloads and a commercial licence. WAV needs Pro, Unlimited or a credit pack'},
+  'Treblo':{plans:['Free','Pro'], free:'unlimited songs and downloads, and the songs are yours. No own voice or avoid-styles box', paid:'adds your own voice, covers, stems and an avoid-styles box'},
+  'Soundverse':{plans:['Free','Creator','Pro','Max'], free:'about 3 songs in total, MP3 downloads, personal use only', paid:'monthly tokens, WAV and stems. Releasing on streaming platforms needs Max'},
+  'Tad AI':{plans:['Free','Standard','Pro'], free:'up to 2 songs, with no commercial use', paid:'from 50 or 200 songs a month, with a commercial licence'},
+  'MusicAI':{plans:['Free','Starter','Pro'], free:'2 songs a month, with no downloads or commercial use', paid:'downloads and a commercial licence, which also covers your older Free songs'},
+  'MusicGPT':{plans:['Free','Paid'], free:'10 or more songs a month, personal use only', paid:'unlimited downloads, commercial use, and you own your songs'},
+  'Musicful':{plans:['Free','Basic','Standard','Pro','Perpetual'], free:'no commercial use', paid:'commercial use on Standard, Pro and Perpetual, but not on Basic'},
+  'Gemini / Lyria':{note:'The Lyria 4 API costs $0.10 a song and has no free tier. Check Google\'s terms before selling.'},
+  'MiniMax':{note:'Its music API closed to new users in August 2026. Lyrics can be up to 3,500 characters.'},
+  'Stable Audio':{group:'Instrumental only', plans:['Free','Paid'], free:'about 10 tracks a month, no commercial use', paid:'commercial use'},
+  'AIVA':{group:'Instrumental only', plans:['Free','Standard','Pro'], free:'3 downloads a month. AIVA owns the music, with credit required and no monetising', paid:'Standard has 15 downloads a month and can only earn on YouTube, Twitch, TikTok and Instagram. Pro has 300, and you own the music'},
+  'SOUNDRAW':{group:'Instrumental only', plans:['Free','Creator','Artist Starter','Artist Pro','Artist Unlimited'], free:'for trying it out, no commercial use', paid:'Creator is for background music only. Artist plans can add vocals and release on Spotify. SOUNDRAW still owns the beat'},
+  'Freebeat':{group:'Video and design tools', plans:['Free','Paid'], free:'500 credits once, with a watermark and no commercial use', paid:'more credits and no watermark. Check its terms before selling'},
+  'Canva':{group:'Video and design tools', plans:['Free','Paid'], free:'900 tokens a month, up to 10 tracks a day and 3 minutes each. Personal projects, inside a Canva design only', paid:'longer tracks and commercial use, but still only inside a Canva design. You never own the track or get its audio file'},
+  'FlexClip':{group:'Video and design tools', plans:['Free','Paid'], free:'a few AI credits and a watermark', paid:'more AI credits and commercial use'},
+  'ACE-Step':{group:'Run on your own PC', note:'Free, with no song limit. Works with 6 GB of video memory or less, and 8 to 16 GB is better. MIT licence.'},
+  'HeartMuLa':{group:'Run on your own PC', note:'Free, with no song limit. Needs an NVIDIA card. Apache 2.0 licence.'},
+  'YuE2':{group:'Run on your own PC', note:'Free, with no song limit. Needs Linux and an NVIDIA card with 24 GB. Creators can sell their songs, but companies need permission.'},
+  'DiffRhythm 2':{group:'Run on your own PC', note:'Free, with no song limit. Apache 2.0 licence.'},
+};
+const NEW_SITE = {plans:['Free','Paid'], free:'look up its free limits, downloads and rights first', paid:'look up what my plan includes first'};
 // Each menu: name, title, options. `many` allows several choices; `other` adds a box for your own words.
 const MENUS = [
   {id:'ai', title:'Which AI are you using?', pick:'ChatGPT', options:['ChatGPT','Claude','Gemini','Grok','Codex or Claude Code (in this folder)','Other']},
-  {id:'tool', title:'Music AI', pick:'Suno', options:['Suno','Udio','ElevenLabs Music','Gemini / Lyria','MiniMax','ACE-Step'], other:'Another music AI'},
-  {id:'plan', title:'Which Suno plan do you have?', hint:'Free has no Exclude box, Max Mode, Weirdness, Style Influence, Personalize or custom voice. Suno owns songs made on Free, with no downloads and no commercial use. On Pro or higher, you own them.', pick:'Not sure', options:['Free','Pro','Premier','Platinum','Not sure']},
+  {id:'tool', title:'Which music AI are you using?', pick:'Suno', options:Object.keys(PROVIDERS), groups:o => PROVIDERS[o].group || 'Songs with vocals', other:'Another music AI: name or link'},
+  {id:'plan', title:'Which plan do you have?', hint:' ', pick:'Not sure', options:['Not sure']},
   {id:'start', title:'How do you want to start?', pick:'An idea or story', options:['An idea or story','How I am feeling','My own lyrics','Remix one of my songs'], extra:'start'},
   {id:'search', title:'Search the internet first?', hint:'Useful for games, news, real events or a song you want it to sound like.', pick:'No', options:['No','Yes, look up my topic','Yes, look up a song I like the sound of'], extra:'search'},
   {id:'genre', title:'Style', hint:'Pick one, or up to three to mix.', many:3, options:['Euphoric hardstyle','Rawstyle','Frenchcore','Uptempo hardcore','Dubstep','Full-power dubstep (several huge drops)','Military dubstep','Military dubstep and Frenchcore','Hard techno','Drift phonk','Brazilian phonk','Drum and bass','Nu metal / rap rock','Pop punk','Pop','Anime / J-pop','J-core','Kawaii future bass','Nightcore','Synthwave','Lo-fi','Ambient','Hip hop','You choose'], other:'Another style'},
@@ -171,7 +200,7 @@ const MENUS = [
   {id:'vocals', title:'Vocals', options:['Female','Male','Male and female duet','Rap and singing','My own voice / Persona','Anime / VTuber style','Instrumental'], other:'Anything else about the voice'},
   {id:'length', title:'Length', options:['30 seconds','1 minute','2 minutes','3 minutes','4 minutes, festival cut']},
   {id:'language', title:'Language', options:['English','Spanish','Japanese','German','French','Portuguese'], other:'Another language or a mix'},
-  {id:'exclude', title:'What do you not want in the song?', hint:'Three to eight is best. Paid plans use Exclude Styles. On Free, the style text steers away from these instead.', many:8, options:['Muffled vocals','Robotic vocals','Vocal glitches','Spoken word','Screaming','Growling vocals','Too much autotune','Chipmunk vocals','Rap','Female vocals','Male vocals','Phonk','Brazilian funk','Dubstep','Hardstyle','EDM','Rock guitars','Country','Acoustic folk','Slow ballad'], other:'Anything else to leave out'},
+  {id:'exclude', title:'What do you not want in the song?', hint:'Three to eight is best. If your music AI has no box for this, the style text steers away from these instead.', many:8, options:['Muffled vocals','Robotic vocals','Vocal glitches','Spoken word','Screaming','Growling vocals','Too much autotune','Chipmunk vocals','Rap','Female vocals','Male vocals','Phonk','Brazilian funk','Dubstep','Hardstyle','EDM','Rock guitars','Country','Acoustic folk','Slow ballad'], other:'Anything else to leave out'},
   {id:'clean', title:'Lyrics content', pick:'Clean and Roblox friendly', options:['Clean and Roblox friendly','Mild language is fine','Explicit is fine']},
   {id:'art', title:'Album cover and YouTube thumbnail', hint:'Both use the same picture idea, made once as a square and once as a wide image.', pick:'Dark neon anime', options:['Dark neon anime','Cute and colourful anime','Cartoon','Realistic cinematic','Dark fantasy','Cosy lo-fi','Minimal','No artwork'], extra:'art'},
   {id:'make', title:'What should it make?', many:9, picks:['Song','YouTube title, description and tags'], options:['Song','YouTube title, description and tags','Video background without text','AI video prompt']},
@@ -191,16 +220,24 @@ const LABELS = {
 };
 const KEEP = ['Nothing, keep every word','Only fix timing and section tags','Improve them, keep my story and hook'];
 const SITES = {ChatGPT:'https://chatgpt.com/', Claude:'https://claude.ai/new', Gemini:'https://gemini.google.com/app', Grok:'https://grok.com/'};
-const REMEMBER = ['plan','artist','characters','voice','loaded'];
+const REMEMBER = ['artist','characters','voice','loaded'];
 const $ = id => document.getElementById(id);
 const form = $('form');
-const recall = (k, v) => { if (k === 'plan') form.querySelectorAll('[name="plan"]').forEach(i => i.checked = i.value === v); else $(k)[k==='loaded'?'checked':'value'] = v; };
+const recall = (k, v) => { $(k)[k==='loaded'?'checked':'value'] = v; };
+let plans = {};
 
+function recallAll(saved) {
+  REMEMBER.forEach(k => { if (k in saved) recall(k, saved[k]); });
+  plans = saved.plans || (saved.plan ? {Suno:saved.plan} : {});
+  const tool = [...form.querySelectorAll('[name="tool"]')].find(i => i.value === saved.tool);
+  if (tool) tool.checked = true;
+  $('tool-other').value = saved.other || '';
+}
 const chips = (name, options, many, on=[]) => options.map(o =>
   `<label><input type="${many?'checkbox':'radio'}" name="${name}" value="${o}"${on.includes(o)?' checked':''}><span>${o}</span></label>`).join('');
 
 form.innerHTML = MENUS.map(m => `<fieldset id="menu-${m.id}"><legend>${m.title}</legend>${m.hint?`<p class="hint">${m.hint}</p>`:''}
-  <div class="chips">${chips(m.id, m.options, m.many, m.picks||[m.pick])}</div>
+  ${m.groups ? [...new Set(m.options.map(m.groups))].map(g => `<p class="sub">${g}</p><div class="chips">${chips(m.id, m.options.filter(o => m.groups(o) === g), m.many, [m.pick])}</div>`).join('') : `<div class="chips">${chips(m.id, m.options, m.many, m.picks||[m.pick])}</div>`}
   ${m.other?`<label class="field">${m.other}<input type="text" id="${m.id}-other"></label>`:''}${EXTRA[m.extra]||''}</fieldset>`).join('') +
  `<fieldset><legend>About you</legend><p class="hint">Saved in this browser only, so you fill it in once.</p>
   <label class="field">Artist name<input type="text" id="artist"></label>
@@ -211,11 +248,29 @@ form.innerHTML = MENUS.map(m => `<fieldset id="menu-${m.id}"><legend>${m.title}<
 $('keep').innerHTML = chips('keep', KEEP, false, [KEEP[0]]);
 
 try { const saved = JSON.parse(localStorage.getItem('song-menu') || '{}');
-  REMEMBER.forEach(k => { if (k in saved) recall(k, saved[k]); }); } catch {}
+  recallAll(saved); } catch {}
 
 const picked = name => [...form.querySelectorAll(`[name="${name}"]:checked`)].map(i => i.value);
 const words = id => $(id) ? $(id).value.trim() : '';
-const onSuno = () => !words('tool-other') && picked('tool')[0] === 'Suno';
+const site = () => words('tool-other') || picked('tool')[0];
+const provider = () => words('tool-other') ? NEW_SITE : PROVIDERS[site()];
+const onSuno = () => site() === 'Suno';
+function showPlans() {
+  const {plans:names, free, paid, note} = provider(), key = words('tool-other') ? 'other' : site(), box = $('menu-plan');
+  if (box.dataset.site === key) return;
+  box.dataset.site = key;
+  const options = names ? [...names, 'Not sure'] : [];
+  box.querySelector('legend').textContent = !names ? `About ${key}` : key === 'other' ? 'Which plan do you have there?' : `Which ${key} plan do you have?`;
+  box.querySelector('.hint').textContent = note || (key === 'other' ? 'The AI looks up this site\'s limits and rights, or asks you what it allows.' : `Free: ${free}. Paid: ${paid}.`);
+  box.querySelector('.chips').innerHTML = chips('plan', options, false, [options.includes(plans[key]) ? plans[key] : 'Not sure']);
+}
+function planText() {
+  const plan = picked('plan')[0], {free, paid, note} = provider();
+  if (!plan) return note;
+  if (onSuno()) return PLANS[plan] || plan;
+  if (plan === 'Not sure') return site() === words('tool-other') ? 'not sure, so look up its free and paid limits' : `not sure. Free: ${free}. Paid: ${paid}`;
+  return `${plan}: ${plan === 'Free' ? free : paid}`;
+}
 const isFree = () => onSuno() && picked('plan')[0] === 'Free';
 const PLANS = {Free:'Free. Use v6-mini, with no Exclude box, Max Mode, Weirdness, Style Influence, Personalize or custom voice', 'Not sure':'not sure, so give me both the Free and the paid settings'};
 const answer = id => [...picked(id), words(id+'-other')].filter(Boolean).join(', ');
@@ -229,9 +284,10 @@ function request() {
   if (search === 'Yes, look up my topic') add('Internet', 'search for my topic first, use real facts and details, and tell me your sources outside the song files');
   if (search.includes('a song')) add('Internet', `search for this song and work out its genre, BPM and sound, then make something original in that style: ${words('ref') || 'ask me which song'}`);
   add('Style', answer('genre')); add('Mood', answer('mood')); add('Vocals', answer('vocals'));
-  add('Length', answer('length')); add('Language', answer('language')); add(isFree() ? 'I do not want (turn these into positive style words, because Free has no Exclude box)' : 'Exclude', answer('exclude'));
-  add('Content', answer('clean')); add('Music AI', words('tool-other') || picked('tool')[0]);
-  if (onSuno()) add('Suno plan', PLANS[picked('plan')[0]] || picked('plan')[0]);
+  add('Length', answer('length')); add('Language', answer('language')); add(isFree() ? 'I do not want (turn these into positive style words, because Free has no Exclude box)' : onSuno() ? 'Exclude' : 'I do not want (use the exclude box if my plan has one, otherwise turn these into positive style words)', answer('exclude'));
+  add('Content', answer('clean')); add('Music AI', site() + (words('tool-other') ? '. First look up its style and lyrics boxes, limits, plans and rights on its own site, or ask me what it shows. Never guess' : ''));
+  add(onSuno() ? 'Suno plan' : 'My plan', planText());
+  if (provider().group === 'Instrumental only') add('No singing', 'this tool only makes instrumentals, so skip the lyrics and write one music prompt');
   const make = picked('make');
   if (art !== 'No artwork') { make.push('album cover and YouTube thumbnail from one shared art prompt'); add('Art style', art); add('Picture', words('scene') || 'match the lyrics'); }
   add('Make', make.join(', ') + '. Nothing else.');
@@ -249,21 +305,22 @@ function full() {
 }
 
 function refresh() {
-  const start = picked('start')[0], site = picked('ai')[0];
+  const start = picked('start')[0], chat = picked('ai')[0];
   $('textlabel').textContent = LABELS[start][0];
   $('text').placeholder = LABELS[start][1];
   $('lyricsbox').hidden = start !== 'My own lyrics' && !start.startsWith('Remix');
   $('keep').hidden = $('keep').previousElementSibling.hidden = start !== 'My own lyrics';
-  $('menu-plan').hidden = !onSuno();
+  showPlans();
+  if (picked('plan')[0]) plans[$('menu-plan').dataset.site] = picked('plan')[0];
   const own = form.querySelector('[name="vocals"][value^="My own voice"]');
   if (isFree()) own.checked = false;
   own.parentElement.hidden = $('voicebox').hidden = isFree();
   $('refbox').hidden = !picked('search')[0].includes('a song');
-  $('go').textContent = SITES[site] ? `Copy and open ${site}` : 'Copy the prompt';
-  $('copy').hidden = !SITES[site];
+  $('go').textContent = SITES[chat] ? `Copy and open ${chat}` : 'Copy the prompt';
+  $('copy').hidden = !SITES[chat];
   $('summary').textContent = request().split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2)).join('\n');
   $('full').value = full();
-  try { localStorage.setItem('song-menu', JSON.stringify(Object.fromEntries(REMEMBER.map(k => [k, k==='plan' ? picked('plan')[0] : k==='loaded' ? $(k).checked : $(k).value])))); } catch {}
+  try { localStorage.setItem('song-menu', JSON.stringify({...Object.fromEntries(REMEMBER.map(k => [k, k==='loaded' ? $(k).checked : $(k).value])), plans, tool:picked('tool')[0], other:words('tool-other')})); } catch {}
 }
 
 // Updates: compare version numbers with GitHub, and only change anything after a yes.
@@ -334,7 +391,7 @@ $('go').onclick = async () => {
   await copied(url ? `Copied. Now paste it into ${site} with Ctrl+V and press Enter.` : 'Copied. Paste it into your AI.');
   if (url) window.open(url, '_blank', 'noopener');
 };
-$('reset').onclick = () => { form.reset(); try { const s = JSON.parse(localStorage.getItem('song-menu')); REMEMBER.forEach(k => recall(k, s[k])); } catch {} $('status').textContent = ''; refresh(); };
+$('reset').onclick = () => { form.reset(); try { const s = JSON.parse(localStorage.getItem('song-menu')); recallAll(s); } catch {} delete $('menu-plan').dataset.site; $('status').textContent = ''; refresh(); };
 refresh();
 checkUpdate(false);
 </script>

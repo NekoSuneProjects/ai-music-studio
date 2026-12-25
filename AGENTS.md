@@ -23,7 +23,7 @@ Never apply an update without a yes. If it fails, show the message and carry on 
 3. Write the YouTube title, description and tags (section 21) and the thumbnail, background and album cover prompts (section 22, plus `references/artwork-guide.md`) as part of the same job, unless the user asks for the song only.
 4. If you have an image generation tool, make the three images, attach the character references from `my/characters/<name>/`, inspect the results and save them in the song folder. If you don't, save the prompts and say that the images still need to be made. Never claim an image exists when it doesn't.
 5. Run `python scripts/save_song.py --check songs/<song-slug>` and fix what it reports.
-6. Suno is the default. If the user names another music AI, follow `references/music-platforms.md`.
+6. Suno is the default. Ask once which music AI and plan the user has if `my/profile.md` doesn't say. For any other music AI, follow `references/music-platforms.md`.
 7. In your reply, show the copy-ready blocks from section 9 and name the folder you saved.
 
 ## Folders

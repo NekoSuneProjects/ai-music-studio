@@ -64,9 +64,33 @@ These folders aren't in a fresh download. The AI and the save script create them
 
 ## Pick your music AI
 
+Choose it in `menu.html`, or tell the AI: `Make this for Udio`. You can also paste a link to any other music site.
+
+| | Free plan | Downloads on Free | Selling Free songs |
+|---|---|---|---|
+| **Suno** (default) | 50 credits a day | No | No |
+| **ElevenMusic** | 25 songs a day | 5 a day | Yes, with a credit; streaming release needs Pro |
+| **Google Flow Music** | Daily credits | Unlimited | Not clearly stated |
+| **Udio** | 10 credits a day | No, not on paid plans either | No downloads |
+| **Mureka** | 4 songs a day | No | No |
+| **LumiMusic** | 4 songs in total | No | No, unless you pay later |
+| **Treblo** | Unlimited | Yes | Yes |
+| **Soundverse** | About 3 songs in total | MP3 | No |
+| **Tad AI** | Up to 2 songs | Check the site | No |
+| **MusicAI** | 2 songs a month | No | No, unless you pay later |
+| **Canva** | Up to 10 tracks a day | Only inside a Canva design | No |
+| **MusicGPT** | 10+ songs a month | Check the site | No |
+| **ACE-Step** | Unlimited, on your own PC | Yes | Yes, but check the song is original |
+
+The menu also has Musicful, instrumental tools (Stable Audio, AIVA, SOUNDRAW), video and design tools (Freebeat, FlexClip) and models you can run on your own PC (ACE-Step, HeartMuLa, YuE2, DiffRhythm 2).
+
+Checked December 2026. Paid plans, prices and sources are in `references/music-platforms.md`. Limits change often, so trust the site if it says something different.
+
+### Suno
+
 **Tell it your Suno plan:** Free, Pro, Premier or Platinum. The AI asks once and `menu.html` remembers it. Free has no Exclude box, Max Mode, Weirdness, Style Influence, Personalize or custom voice, so those are left out and the style text does more of the work.
 
-The newest Suno model is the default on paid plans, and v6-mini on Free (v6.1 when last checked). Suno updates often, so its version details are in one file, `references/suno-models.md`, and an AI with web search checks for newer models. For another one, name it: `Make this for Udio`. `references/music-platforms.md` covers Udio, ElevenLabs Music, Lyria/Gemini, MiniMax and ACE-Step. For anything else, paste `music-prompt.txt` from the song folder, which has the style and lyrics in one prompt.
+The newest Suno model is the default on paid plans, and v6-mini on Free (v6.1 when last checked). Suno updates often, so its version details are in one file, `references/suno-models.md`, and an AI with web search checks for newer models. For a site with one text box, paste `music-prompt.txt` from the song folder, which has the style and lyrics in one prompt.
 
 **Who owns the song?** On Suno Free, Suno owns it, you can't download it, and it's for personal, non-commercial use only. On Pro or higher, you own it and can release it, within your monthly downloads: 20 on Pro, 60 on Premier, 120 on Platinum. Upgrading later doesn't cover songs you made on Free. Details and Suno's own links are in `references/suno-models.md`.
 

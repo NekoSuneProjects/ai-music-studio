@@ -2,6 +2,9 @@
 
 Newest first. The update question shows these lines to users, so keep them short and plain.
 
+## 1.3.5
+- Constants Free plan added: 40 credits a month, about 3 songs
+
 ## 1.3.4
 - Constants plans added: Plus and Pro, with credits and songs a month
 

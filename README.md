@@ -64,7 +64,9 @@ These folders aren't in a fresh download. The AI and the save script create them
 
 ## Pick your music AI
 
-The newest Suno model is the default (v6.1 when last checked). Suno updates often, so its version details are in one file, `references/suno-models.md`, and an AI with web search checks for newer models. For another one, name it: `Make this for Udio`. `references/music-platforms.md` covers Udio, ElevenLabs Music, Lyria/Gemini, MiniMax and ACE-Step. For anything else, paste `music-prompt.txt` from the song folder, which has the style and lyrics in one prompt.
+**Tell it your Suno plan:** Free, Pro, Premier or Platinum. The AI asks once and `menu.html` remembers it. Free has no Exclude box, Max Mode, Weirdness, Style Influence, Personalize or custom voice, so those are left out and the style text does more of the work.
+
+The newest Suno model is the default on paid plans, and v6-mini on Free (v6.1 when last checked). Suno updates often, so its version details are in one file, `references/suno-models.md`, and an AI with web search checks for newer models. For another one, name it: `Make this for Udio`. `references/music-platforms.md` covers Udio, ElevenLabs Music, Lyria/Gemini, MiniMax and ACE-Step. For anything else, paste `music-prompt.txt` from the song folder, which has the style and lyrics in one prompt.
 
 ## Save a song from a chat AI
 

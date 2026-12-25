@@ -71,6 +71,11 @@ def check(folder):
     for name in FILES:
         path = folder / name
         data[name] = path.read_text(encoding='utf-8-sig').strip() if path.is_file() else ''
+    free = bool(re.search(r'"suno_plan"\s*:\s*"free"', data['song.json'], re.I))
+    for name in FILES:
+        path = folder / name
+        if free and name == 'exclude.txt':
+            continue
         if not data[name] and not (pack and name in SONG_ONLY):
             if name in REQUIRED or path.is_file():
                 problems.append(f'{name} is missing or empty')
@@ -82,9 +87,16 @@ def check(folder):
     platform = 'suno'
     if data['song.json']:
         try:
-            platform = str(json.loads(data['song.json']).get('platform', 'suno')).lower()
+            details = json.loads(data['song.json'])
+            platform = str(details.get('platform', 'suno')).lower()
         except (ValueError, AttributeError) as error:
             problems.append(f'song.json is not a valid JSON object: {error}')
+
+    paid = re.findall(r'max mode|weirdness|style influence|personali[sz]e|persona\b|v6\.1', data['settings.txt'], re.I)
+    if 'suno' in platform and free and paid:
+        problems.append(f"settings.txt lists {', '.join(sorted(set(map(str.lower, paid))))}, which Suno Free doesn't have")
+    if 'suno' in platform and free and data['exclude.txt']:
+        problems.append('exclude.txt is filled in, but Suno Free has no Exclude box; describe what you do want in style.txt')
 
     lyrics = data['lyrics.txt']
     if lyrics:

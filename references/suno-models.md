@@ -11,6 +11,17 @@ Suno changes models often. This is the only file with version details, so update
 | **v6**, **v6-wild** | A song that already worked on them; still in the model picker | Paid |
 | **v6-mini** | Free accounts and quick drafts | Free |
 
+## What each plan has
+| | Free | Pro | Premier | Platinum |
+|---|---|---|---|---|
+| Models | v6-mini | v6.1, v6.1-wild, v6 family | same | same |
+| Exclude Styles, Max Mode, Weirdness, Style Influence, Personalize | No | Yes | Yes | Yes |
+| Custom voices, stem separation | No | Yes | Yes | Yes |
+| Suno Studio | No | No | Yes | Yes |
+| Commercial use | No | Yes | Yes | Yes |
+
+The second row comes from users of the app, not from a Suno page. If the user sees something different, believe their screen and change this table.
+
 ## What v6.1 does better (from Suno)
 - Clearer vocals and instruments, and better pronunciation across languages
 - Steadier quality to the end of longer songs

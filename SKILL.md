@@ -37,14 +37,25 @@ Prefer the user's **latest explicit request** over anything here, in the profile
 | Muffled vocal | Dense instrumentation | "clear upfront vocals, vocal-forward mix, spacious mix" and fewer instruments |
 
 ## 3. Suno settings (always tell the user; Suno only)
+**Check the user's Suno plan first.** Look in `my/profile.md`. If it isn't there, ask once: "Which Suno plan do you have? Free / Pro / Premier / Platinum", with clickable choices if you can. Save the answer in the profile if you have file access. If they don't know, give both sets.
+
+**Free plan:**
+- **Use:** `v6-mini`, Custom mode, with Style and Lyrics only.
+- **Not available:** Exclude Styles, Max Mode, Weirdness, Style Influence, Personalize, custom voices and the full v6.1 models. Never list them or tell the user to change them.
+- **Things the user doesn't want:** turn each one into what they do want, inside the style. "No screaming" becomes "smooth clean singing", "no autotune" becomes "natural raw vocal", "no EDM" becomes "live band, real drums". Never write "no X" in the style. Leave out the Exclude Styles block and `exclude.txt`.
+- **Make up for the rest in the words:** put the genre, BPM and vocal first in the style, use 6–8 descriptors, keep to one main genre, and aim for about 2 minutes with short, even lines. Use one-word section tags without cue lines. Make two or three takes and keep the best.
+- **Rights:** songs made on Free are not for commercial use, and upgrading later may not change that. Say so if the user wants to monetise or release the song.
+
+**Pro, Premier and Platinum:**
 - **Mode:** Custom (Advanced).
-- **Model:** the default in `references/suno-models.md` (now `v6.1`). Use the "wild" version only when the user wants something experimental, and the "mini" version for free accounts.
+- **Model:** the default in `references/suno-models.md` (now `v6.1`). Use the "wild" version only when the user wants something experimental.
 - **Variety: 0.** Above 0, Suno rewrites your style prompt, which is a major cause of drift.
 - **Style Influence:** high, around 70–85%.
 - **Weirdness:** low, around 20–35%. Raise it only for experimental tracks.
 - **Max Mode:** on for keepers and songs over 2 minutes, because it gives more consistent vocals. It uses more credits, so leave it off for short songs and quick drafts.
 - **Persona / custom voice:** the user must select it in Suno's voice or Persona option; text alone can't turn it on. Don't write its name in the style text or the tags.
 - **Custom voice sounds wrong, or a different singer appears:** tags like `[Verse 1: male]` can make Suno invent a new singer. Leave the lead's sections untagged (`[Verse 1]`) and tag only the guest's (`[Pre-Chorus: female]`). If the guest still takes over, make the lead version first, then add the guest with Replace Section.
+- **Personalize:** off when the song must follow the prompt closely, because it leans towards the user's usual taste. On if they want that.
 - **Exclusions go in the Exclude Styles field.** Writing "no X" inside the style prompt is unreliable.
 
 ## 4. Style of Music field rules
@@ -86,7 +97,7 @@ For very fast genres (Frenchcore or uptempo), write the vocal in **half-time** (
 - **Phonk:** Intro, Hook, Verse, Hook, Bridge, Hook, Outro, End
 - **Ambient / lo-fi:** Intro, Verse, Instrumental, Verse, Outro, End
 
-## 7. Exclude Styles field
+## 7. Exclude Styles field (Pro or higher)
 Use **3–8 entries** that actually threaten the song, for example genres it could drift into, unwanted vocal types, or "muffled vocals, robotic vocals, spoken word, vocal glitches". Huge lists dilute the instruction. Never exclude a genre the user asked for.
 
 ## 8. Pre-flight check (do this before you answer and fix failures quietly)
@@ -96,18 +107,20 @@ Use **3–8 entries** that actually threaten the song, for example genres it cou
 - No emojis, digits, stage directions or "(x2)" in the lyrics
 - Choruses repeat word for word
 - The song ends with `[Outro]` and `[End]`
-- Settings block included
+- Settings block included, with only what the user's plan has
 
 ## 9. Output template (always use this, with each field in its own copy block)
 **Title:** ...
 
-**Suno settings:** v6.1 · Custom · Variety 0 · Style Influence ~80% · Weirdness ~25% · Max Mode on · Persona: (if any)
+**Suno settings (Free):** v6-mini · Custom
+
+**Suno settings (Pro or higher):** v6.1 · Custom · Variety 0 · Style Influence ~80% · Weirdness ~25% · Max Mode on · Persona: (if any)
 
 **Style of Music:**
 ```
 ...
 ```
-**Exclude Styles:**
+**Exclude Styles (leave out on Free):**
 ```
 ...
 ```
@@ -203,7 +216,7 @@ Sync: rap lines 10–13 syllables, kept consistent; chorus 6–8 syllables; labe
 Style: `Dark electro pop and rock, 150 BPM, 4/4, minor key. Cute high-pitched anime VTuber-style female vocal with a bratty, teasing, theatrical villain attitude, switching between sweet sung lines and fast confident rap. Heavy synth bass, distorted guitars, punchy electronic drums, choir stabs. Playful but menacing. Clear upfront vocals, vocal-forward mix.`
 Layout: Intro (short teasing chant, 2–3 words repeated) · Verse 1: sung · Pre-Chorus: rap · Chorus (taunting hook) · Verse 2: rap · Break (sudden stop, a spoken count-in like "One two three four") · Rap section: fast · Final Chorus · Outro · End
 Sync: sung lines 6–8 syllables; rap lines 10–13, kept consistent; ad-libs in parentheses at most 2 per section; the chorus hook is 2–4 words repeated, which suits a nonsense-syllable or cry-style hook. Write the count-in as words, never digits.
-Persona tip: if the user wants a VTuber voice, tell them to pick their **Custom Voice / Persona** in Suno (for example a VTuber-tuned custom voice they made) and keep "cute high-pitched anime VTuber-style vocal" in the Style field. Suno can't reproduce a specific real VTuber's voice.
+Persona tip (Pro or higher): if the user wants a VTuber voice, tell them to pick their **Custom Voice / Persona** in Suno (for example a VTuber-tuned custom voice they made) and keep "cute high-pitched anime VTuber-style vocal" in the Style field. Suno can't reproduce a specific real VTuber's voice.
 
 ### Hybrid "rock meets EDM" (your own mixed genre)
 Style: `Nu metal and hardstyle hybrid, 150 BPM, 4/4. Rap verses and sung choruses. Drop-tuned guitars in the verses, distorted hardstyle kicks in the drops, supersaw leads. Rock verses, EDM drops. Clear upfront vocals.`
@@ -412,12 +425,12 @@ Save each finished song in `songs/<song-slug>/`. The slug is the title in lowerc
 |---|---|
 | `title.txt` | Song title only |
 | `style.txt` | Style of Music only |
-| `exclude.txt` | Exclude Styles only |
+| `exclude.txt` | Exclude Styles only; skip it on Suno Free |
 | `settings.txt` | Tool name and its settings, with Persona if any |
 | `lyrics.txt` | Lyrics and section tags only, ready to paste into Suno |
 | `youtube-title.txt`, `youtube-description.txt`, `youtube-tags.txt` | Section 21 |
 | `thumbnail-prompt.txt`, `background-prompt.txt`, `cover-prompt.txt` | Section 22 |
-| `song.json` | `title`, `artist`, `platform`, `genre`, `bpm`, `mood`, `vocals`, `language`, `version`, `based_on` (the original song and archive pages, or `null`) |
+| `song.json` | `title`, `artist`, `platform`, `genre`, `bpm`, `mood`, `vocals`, `language`, `suno_plan`, `version`, `based_on` (the original song and archive pages, or `null`) |
 | `video-prompt.txt` | Only when the user wants an AI video (section 24) |
 | `music-prompt.txt` | Style, exclusions and lyrics in one prompt; the save script writes it, so don't write it yourself |
 | `thumbnail.jpg`, `background.jpg`, `cover.jpg` | The images, once they really exist |

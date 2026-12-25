@@ -41,13 +41,14 @@ Prefer the user's **latest explicit request** over anything here, in the profile
 
 **Free plan:**
 - **Use:** `v6-mini`, Custom mode, with Style and Lyrics only.
+- **No downloads:** a Free song can be played and shared by its Suno link, but not downloaded, so it can't go on YouTube, Spotify or in a video. If the user asks for a YouTube pack or release on Free, say this first, then make it if they still want it. Never suggest recording or ripping the song.
 - **Not available:** Exclude Styles, Max Mode, Weirdness, Style Influence, Personalize, custom voices and the full v6.1 models. Never list them or tell the user to change them.
 - **Things the user doesn't want:** turn each one into what they do want, inside the style. "No screaming" becomes "smooth clean singing", "no autotune" becomes "natural raw vocal", "no EDM" becomes "live band, real drums". Never write "no X" in the style. Leave out the Exclude Styles block and `exclude.txt`.
 - **Make up for the rest in the words:** put the genre, BPM and vocal first in the style, use 6–8 descriptors, keep to one main genre, and aim for about 2 minutes with short, even lines. Use one-word section tags without cue lines. Make two or three takes and keep the best.
 - **Rights:** Suno owns songs made on Free, and they are for personal, non-commercial use only. If the user mentions Spotify, DistroKid, monetising or selling, tell them before you write: upgrading later doesn't cover old Free songs, so make the song on a paid plan.
 
 **Pro, Premier and Platinum:**
-- **Rights:** the user owns the song and can use it commercially, if they download it through Suno within their plan's limit. Exceptions are in `references/suno-models.md`.
+- **Rights:** the user owns the song and can use it commercially, if they download it through Suno within their plan's monthly limit (Pro 20, Premier 60, Platinum 120). Exceptions are in `references/suno-models.md`.
 - **Mode:** Custom (Advanced).
 - **Model:** the default in `references/suno-models.md` (now `v6.1`). Use the "wild" version only when the user wants something experimental.
 - **Variety: 0.** Above 0, Suno rewrites your style prompt, which is a major cause of drift.
@@ -469,7 +470,7 @@ Suno is the default. If the user names another tool (Udio, ElevenLabs Music, Lyr
 ## 24. Other common requests
 - **Short clip (30 seconds to 1 minute):** Suno often runs long. Write 20–60 words in 2–3 tiny sections, e.g. `[Hook]`, `[Drop]`, `[Hook]`, `[End]`, built on one repeated phrase. Say that it may need trimming.
 - **Reference link (Spotify, YouTube or Suno):** you can't hear a link. Look up the title, artist and genre if you can search; otherwise ask for them. Never guess the genre from the link. Then use section 15.
-- **Song pack or playlist** (e.g. twenty 3-minute lo-fi songs for an hour): one folder, `songs/<pack-slug>/`, with a `pack.txt` that holds every track in order: number, title, style, exclusions, lyrics. Give each track its own title, mood and instruments. Make one YouTube pack and one set of artwork for the whole pack. A Vol. 2 gets a clearly different scene from Vol. 1.
+- **Song pack or playlist** (e.g. twenty 3-minute lo-fi songs for an hour): one folder, `songs/<pack-slug>/`, with a `pack.txt` that holds every track in order: number, title, style, exclusions, lyrics. Give each track its own title, mood and instruments. Make one YouTube pack and one set of artwork for the whole pack. On Suno, mention the download limit: twenty songs is a full month on Pro. A Vol. 2 gets a clearly different scene from Vol. 1.
 - **AI music video (Veo or similar):** save `video-prompt.txt` with numbered shots of about 8 seconds, matched to the song's sections. Each shot: scene, action, camera move, lighting, character look. No text in the picture. If the user wants a storyboard image, make it pictures only, with no captions or labels.
 - **Sequels:** keep the characters and story facts from the earlier song, and pick up where it ended.
 - **Same song in several genres:** make a full version for each with section 12, each in its own folder.

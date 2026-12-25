@@ -68,7 +68,7 @@ These folders aren't in a fresh download. The AI and the save script create them
 
 The newest Suno model is the default on paid plans, and v6-mini on Free (v6.1 when last checked). Suno updates often, so its version details are in one file, `references/suno-models.md`, and an AI with web search checks for newer models. For another one, name it: `Make this for Udio`. `references/music-platforms.md` covers Udio, ElevenLabs Music, Lyria/Gemini, MiniMax and ACE-Step. For anything else, paste `music-prompt.txt` from the song folder, which has the style and lyrics in one prompt.
 
-**Who owns the song?** On Suno Free, Suno owns it and it's for personal, non-commercial use only. On Pro or higher, you own it and can release it, as long as you download it through Suno. Upgrading later doesn't cover songs you made on Free. Details and Suno's own links are in `references/suno-models.md`.
+**Who owns the song?** On Suno Free, Suno owns it, you can't download it, and it's for personal, non-commercial use only. On Pro or higher, you own it and can release it, within your monthly downloads: 20 on Pro, 60 on Premier, 120 on Platinum. Upgrading later doesn't cover songs you made on Free. Details and Suno's own links are in `references/suno-models.md`.
 
 ## Save a song from a chat AI
 

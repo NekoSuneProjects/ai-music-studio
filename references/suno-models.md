@@ -12,15 +12,27 @@ Suno changes models often. This is the only file with version details, so update
 | **v6-mini** | Free accounts and quick drafts | Free |
 
 ## What each plan has
+From Suno's plans page, December 2026. Prices are in pounds and change, so check [suno.com/pricing](https://suno.com/pricing).
+
 | | Free | Pro | Premier | Platinum |
 |---|---|---|---|---|
+| Price a month (billed yearly) | £0 | £8 (£6) | £22 (£18) | £90 (£75) |
 | Models | v6-mini | v6.1, v6.1-wild, v6 family | same | same |
-| Exclude Styles, Max Mode, Weirdness, Style Influence, Personalize | No | Yes | Yes | Yes |
-| Custom voices, stem separation | No | Yes | Yes | Yes |
+| Song credits | 50 a day | 2,500 a month | 10,000 a month | 15,000 a month |
+| **Song downloads** | **None** | 20 a month | 60 a month | 120 a month |
+| Commercial use rights | No | Yes | Yes | Yes |
+| Exclude Styles, Max Mode, Weirdness, Style Influence, Personalize * | No | Yes | Yes | Yes |
+| Your own voice, custom models | No | Yes | Yes | Yes |
+| Stem separation | No | 2 types | 3 types | 3 types |
 | Suno Studio | No | No | Yes | Yes |
-| You own the song, with commercial use | No | Yes | Yes | Yes |
+| Extra credits and downloads to buy | No | Yes | Yes | Yes |
+| Visual credits for images and video | No | No | No | 20,000 a month |
 
-The second row comes from users of the app, not from a Suno page. If the user sees something different, believe their screen and change this table.
+\* Reported by people using the app; the plans page doesn't list these. If the user sees something different, believe their screen.
+
+A normal generation costs 10 credits and makes two songs, so Free is about 10 songs a day. Max Mode costs more.
+
+**Plan around downloads:** choose the best take before downloading. A 20-song pack uses a whole month of Pro downloads.
 
 ## Who owns the song
 A summary of Suno's terms (effective 3 September 2026), not legal advice.
@@ -28,7 +40,7 @@ A summary of Suno's terms (effective 3 September 2026), not legal advice.
 | | Free | Pro or higher |
 |---|---|---|
 | Who owns the song Suno makes | Suno | You |
-| Spotify, DistroKid, YouTube monetising, selling | No: personal, non-commercial use only | Yes, if you download it through Suno within your plan's monthly download limit |
+| Spotify, DistroKid, YouTube monetising, selling | No: personal, non-commercial use only | Yes, if you download it through Suno within your plan's monthly limit (20, 60 or 120 songs) |
 | After you change plan | Upgrading doesn't give you rights to older Free songs by default | You keep the rights if you cancel |
 
 - What counts is the plan you had **when the song was made**. To release a song made on Free, make it again on a paid plan.
@@ -36,7 +48,7 @@ A summary of Suno's terms (effective 3 September 2026), not legal advice.
 - **Remixes made with other users' songs** through Suno's remix feature are shared, and are non-commercial on every plan.
 - Suno doesn't promise that a song will get copyright protection, even on a paid plan.
 - A custom voice may only be your own voice.
-- Suno's terms name Pro and Premier. Platinum sits above them, so check the terms if you're on it.
+- Free has no downloads, and Suno's terms don't allow getting around that by recording or ripping the song. Share the Suno link instead.
 
 Sources: [Suno terms](https://suno.com/terms), [who owns the music](https://help.suno.com/en/articles/2416769), [Free plan rights](https://help.suno.com/en/articles/9601601), [songs made before subscribing](https://help.suno.com/en/articles/2425729)
 
